@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý học phần</title>
+    <link href="https://cdn.npmmirror.com/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+<div class="d-flex justify-content-between mb-3">
+    <h2>Danh sách học phần (Admin)</h2>
+    <a th:href="@{/admin/courses/add}" class="btn btn-success">Thêm học phần mới</a>
+</div>
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+    <tr>
+        <th>ID</th> <th>Tên học phần</th> <th>Tín chỉ</th> <th>Giảng viên</th> <th>Thao tác</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="c : ${courses}">
+        <td th:text="${c.id}"></td>
+        <td th:text="${c.name}"></td>
+        <td th:text="${c.credits}"></td>
+        <td th:text="${c.lecturer}"></td>
+        <td>
+            <a th:href="@{/admin/courses/edit/{id}(id=${c.id})}" class="btn btn-warning btn-sm">Sửa</a>
+            <a th:href="@{/admin/courses/delete/{id}(id=${c.id})}"
+               class="btn btn-danger btn-sm" onclick="return confirm('Bạn có chắc muốn xóa?')">Xóa</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<a href="/home" class="btn btn-secondary">Quay lại trang chủ</a>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form học phần</title>
+    <link href="https://cdn.npmmirror.com/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+<h2 th:text="${course.id == null} ? 'Thêm học phần' : 'Cập nhật học phần'"></h2>
+<form th:action="@{/admin/courses/save}" th:object="${course}" method="post" class="col-md-6">
+    <input type="hidden" th:field="*{id}">
+    <div class="mb-3">
+        <label class="form-label">Tên học phần:</label>
+        <input type="text" th:field="*{name}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Số tín chỉ:</label>
+        <input type="number" th:field="*{credits}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Giảng viên:</label>
+        <input type="text" th:field="*{lecturer}" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Link hình ảnh:</label>
+        <input type="text" th:field="*{image}" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-primary">Lưu lại</button>
+    <a href="/admin/courses" class="btn btn-secondary">Hủy bỏ</a>
+</form>
+</body>
+</html>
